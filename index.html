@@ -77,6 +77,8 @@
         .mission-card { background: rgba(255,255,255,.92); border: 1px solid #ead8ca; border-radius: 12px; padding: 12px; box-shadow: 0 3px 10px rgba(38,50,56,.1); }
         .mission-card strong { display: block; color: var(--secondary); margin-bottom: 4px; }
         .mission-card span { font-size: .83rem; color: #56615d; }
+        .intro-goals { background: rgba(255,255,255,.92); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: .88rem; line-height: 1.45; }
+        .intro-goals strong { color: var(--primary); }
         .intro-note { color: #56615d; font-size: .88rem; margin-top: 10px; }
         .start-game-btn { max-width: 360px; font-size: 1.18rem; padding: 14px 24px; margin: 6px 0 0; }
         
@@ -236,14 +238,19 @@
             height: auto;
             aspect-ratio: 4 / 3;
             background-color: #f2dfd2;
-            display: grid;
-            place-items: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
         }
 
         .option-art img {
-            width: 100%;
-            height: 100%;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            min-width: 0;
+            min-height: 0;
             object-fit: contain;
             display: block;
         }
@@ -300,6 +307,33 @@
 
         .seven-options .option-art {
             aspect-ratio: 4 / 3;
+        }
+
+        /* iPad 橫向：以視窗高度分配兩排卡片，圖片維持原比例。 */
+        @media (orientation: landscape) and (min-width: 700px) {
+            body { padding: 0; }
+            .container { width: 100%; max-width: none; height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; display: flex; flex-direction: column; }
+            header { padding: 3px 12px; }
+            header h1 { font-size: clamp(1rem, 2.6vh, 1.4rem); margin: 0; line-height: 1.2; }
+            header .subtitle { font-size: clamp(.7rem, 1.7vh, .85rem); line-height: 1.2; }
+            .game-area { padding: 3px 12px 5px; flex: 1; min-height: 0; }
+            .game-area[style*="block"] { display: flex !important; flex-direction: column; }
+            .game-area .day-indicator { margin: 0; font-size: clamp(.8rem, 2vh, 1rem); line-height: 1.2; }
+            .game-area .stats { gap: 6px; margin: 2px 0; }
+            .game-area .stat { padding: 2px 8px; font-size: clamp(.72rem, 1.8vh, .9rem); }
+            .game-area .tags { gap: 4px; margin: 0; }
+            .game-area .tag { padding: 1px 7px; font-size: .7rem; }
+            .game-area .decision-area > h3 { margin: 2px 0 4px; font-size: clamp(.85rem, 2vh, 1rem); line-height: 1.2; }
+            .game-area .decision-area { flex: 1; min-height: 0; display: flex !important; flex-direction: column; }
+            .game-area .decision-area[style*="none"] { display: none !important; }
+            .options { flex: 1; min-height: 0; gap: 5px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+            .option { min-height: 0; display: flex; flex-direction: column; }
+            .option-art, .seven-options .option-art { aspect-ratio: auto; height: 0; flex: 1 1 0; min-height: 0; }
+            .option-art img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+            .option-copy { min-height: 0; padding: 3px 8px 4px; }
+            .option-title { font-size: clamp(.78rem, 1.9vh, .95rem); line-height: 1.15; }
+            .option-description { font-size: clamp(.66rem, 1.55vh, .8rem); line-height: 1.2; margin-top: 2px; }
+            .requirement { top: 4px; right: 4px; font-size: .65rem; }
         }
         
         .day-indicator {
@@ -385,6 +419,7 @@
         .journey-trail { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; font-size:.78rem; }
         .journey-trail div { background:#f7eee6; border-radius:8px; padding:7px; }
         .journey-trail strong { display:block; color:var(--secondary); }
+        .journey-day { color: var(--primary); font-weight: 800; margin: 8px 0 4px; }
         .game-end { padding: 28px clamp(28px, 7vw, 100px); }
         .game-end .reflection { display: none; }
         .game-end > .restart-btn { margin: 8px 8px 0 0; }
@@ -526,6 +561,32 @@
                 grid-template-rows: none;
             }
         }
+        @media (orientation: landscape) and (min-width: 700px) {
+            .game-end { flex: 1; min-height: 0; padding: 8px 2vw; }
+            .game-end[style*="block"] { display: grid !important; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto auto; gap: 6px 8px; align-content: stretch; }
+            .game-end .result-summary { grid-column: 1 / -1; width: 100%; min-height: 0; margin: 0; padding: clamp(10px, 2vh, 22px); gap: 14px; max-width: none; }
+            .journey-dashboard { align-self: stretch; display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; }
+            .journey-title { font-size: clamp(1.35rem, 4vh, 2.2rem); line-height: 1.1; }
+            .journey-subtitle { font-size: clamp(.8rem, 2vh, 1rem); margin: 2px 0 6px; }
+            .journey-stats { gap: 6px; margin: 6px 0; }
+            .journey-stat { padding: 4px; font-size: .85rem; }
+            .journey-stat span { font-size: 1.2rem; line-height: 1.1; }
+            .journey-bottom { gap: 8px; }
+            .journey-card { padding: 7px; }
+            .journey-card h3 { font-size: .9rem; margin: 0 0 3px; padding-bottom: 2px; }
+            .journey-day { margin: 3px 0 2px; font-size: .8rem; }
+            .journey-trail { gap: 3px; font-size: clamp(.63rem, 1.5vh, .78rem); line-height: 1.15; }
+            .journey-trail div { padding: 4px 2px; }
+            .journey-visual { min-height: 0; }
+            .journey-visual img { height: min(55vh, 100%); min-height: 0; max-height: 55vh; }
+            .journey-visual span { margin: 3px auto 0; padding: 3px 12px; font-size: .8rem; }
+            .game-end .intro-note { margin: 4px 0 0; font-size: .75rem; }
+            .record-student-info { grid-column: 1 / -1; margin: 0; }
+            .record-student-info input { padding: 5px 8px; font-size: .85rem; }
+            .game-end > .restart-btn { padding: 7px 18px; margin: 0; font-size: .9rem; }
+            .game-end > #restart-btn { justify-self: end; }
+            .game-end > #download-record-btn { justify-self: start; }
+        }
     </style>
 </head>
 <body>
@@ -545,6 +606,7 @@
                     <div class="mission-card"><strong>02｜累積支持</strong><span>累積人脈與財力。</span></div>
                     <div class="mission-card"><strong>03｜看見影響</strong><span>避免負面標籤。</span></div>
                 </div>
+                <div class="intro-goals"><strong>遊戲目標</strong><br>1. 人脈＋財力超過 5。<br>2. 遊戲結束時不能獲得「好吃懶做」、「治安隱憂」這兩個標籤。</div>
                 <div class="stats">
                     <div class="stat">人脈：1</div><div class="stat">財力：0</div><div class="stat">體力：3</div><div class="stat">心情：0</div>
                 </div>
@@ -578,7 +640,6 @@
         </div>
         
         <div class="game-end" id="game-end" style="display:none;">
-            <h2>遊戲結束</h2>
             <div class="result-summary" id="result-summary">
                 <!-- 動態生成結果摘要 -->
             </div>
@@ -1124,7 +1185,7 @@
         function makeDecision(optionId) {
             const decision = gameData.decisions[currentStage];
             const selectedOption = decision.options.find(option => option.id === optionId);
-            player.history.push({ stage: currentStage, choice: selectedOption.name });
+            player.history.push({ day: player.day, stage: currentStage, choice: selectedOption.name });
             
             resultText.textContent = selectedOption.description;
             resultEffects.innerHTML = '';
@@ -1293,9 +1354,16 @@
             
             const totalScore = player.connections + player.money;
             const hasNoNegativeTags = !player.tags.includes("好吃懶做") && !player.tags.includes("治安隱憂");
-            const isWin = totalScore >= 5 && hasNoNegativeTags;
+            const isWin = totalScore > 5 && hasNoNegativeTags;
             
-            const latestChoices = ["food", "work", "entertainment", "shower", "rest"].map(stage => ({ stage, item: [...player.history].reverse().find(item => item.stage === stage) }));
+            const journeyStages = ["food", "work", "entertainment", "shower", "rest"];
+            const journeyDays = [1, 2].map(day => {
+                const cards = journeyStages.map(stage => {
+                    const item = player.history.find(entry => entry.day === day && entry.stage === stage);
+                    return `<div><strong>${gameData.decisions[stage].title.replace("の", "")}</strong>${item ? item.choice : "—"}</div>`;
+                }).join("");
+                return `<div class="journey-day">第 ${day} 天</div><div class="journey-trail">${cards}</div>`;
+            }).join("");
             resultSummary.innerHTML = `
                 <div class="journey-dashboard">
                     <h2 class="journey-title">我的兩天生活旅程</h2>
@@ -1303,7 +1371,7 @@
                     <div class="journey-stats">
                         <div class="journey-stat">人脈<span>${player.connections}</span></div><div class="journey-stat">財力<span>${player.money}</span></div><div class="journey-stat">體力<span>${player.energy}</span></div><div class="journey-stat">心情<span>${player.mood}</span></div>
                     </div>
-                    <div class="journey-bottom"><div class="journey-card"><h3>我的選擇足跡</h3><div class="journey-trail">${latestChoices.map(({stage,item}) => `<div><strong>${gameData.decisions[stage].title.replace("の", "")}</strong>${item ? item.choice : "—"}</div>`).join("")}</div></div><div class="journey-card"><h3>本次社會眼光標籤</h3><p>${player.tags.length ? player.tags.join("、") : "✓ 本次沒有負面標籤"}</p></div></div>
+                    <div class="journey-bottom"><div class="journey-card"><h3>我的選擇足跡</h3>${journeyDays}</div><div class="journey-card"><h3>本次社會眼光標籤</h3><p>${player.tags.length ? player.tags.join("、") : "✓ 本次沒有負面標籤"}</p></div></div>
                     <p class="intro-note">生活困境不是單一選擇造成，而是資源、健康與支持系統交織的結果。</p>
                 </div><div class="journey-visual"><img src="assets/illustrations/${isWin ? "ending-success" : "ending-reflection"}.png" alt="${isWin ? "達標結局" : "持續努力結局"}插圖"><span>${isWin ? "生活目標達成" : "支持仍在路上"}</span></div>`;
             
@@ -1350,7 +1418,7 @@
             const nickname = document.getElementById("student-nickname").value.trim();
             const totalScore = player.connections + player.money;
             const hasNoNegativeTags = !player.tags.includes("好吃懶做") && !player.tags.includes("治安隱憂");
-            const isWin = totalScore >= 5 && hasNoNegativeTags;
+            const isWin = totalScore > 5 && hasNoNegativeTags;
             const canvas = document.createElement("canvas");
             canvas.width = 1600;
             canvas.height = 900;
@@ -1373,26 +1441,47 @@
                 ctx.font = "32px 'Noto Sans TC', sans-serif";
                 ctx.fillText("我的學習體驗紀錄", 94, 125);
                 ctx.fillStyle = isWin ? "#3e5641" : "#a24936";
-                ctx.font = "bold 52px 'Noto Sans TC', sans-serif";
-                ctx.fillText(isWin ? "我達成了生活目標！" : "我正在理解生活中的選擇與資源", 90, 250);
+                ctx.font = "bold 42px 'Noto Sans TC', sans-serif";
+                ctx.fillText(isWin ? "我達成了生活目標！" : "我看見了資源不足時的困難", 90, 215);
                 ctx.fillStyle = "#263238";
-                ctx.font = "34px 'Noto Sans TC', sans-serif";
+                ctx.font = "30px 'Noto Sans TC', sans-serif";
                 [
                     `人脈　${player.connections}`,
                     `財力　${player.money}`,
                     `體力　${player.energy}`,
                     `心情　${player.mood}`
-                ].forEach((text, index) => ctx.fillText(text, 100 + (index % 2) * 290, 350 + Math.floor(index / 2) * 90));
-                ctx.font = "28px 'Noto Sans TC', sans-serif";
-                ctx.fillText(`本局標籤：${player.tags.length ? player.tags.join("、") : "沒有負面標籤"}`, 90, 560);
+                ].forEach((text, index) => ctx.fillText(text, 90 + index * 300, 275));
+                ctx.fillStyle = "#3e5641";
+                ctx.font = "bold 32px 'Noto Sans TC', sans-serif";
+                ctx.fillText("我的兩天選擇足跡", 90, 335);
+                const recordStages = ["food", "work", "entertainment", "shower", "rest"];
+                [1, 2].forEach((day, dayIndex) => {
+                    const rowY = 400 + dayIndex * 110;
+                    ctx.fillStyle = "#a24936";
+                    ctx.font = "bold 26px 'Noto Sans TC', sans-serif";
+                    ctx.fillText(`第 ${day} 天`, 90, rowY);
+                    recordStages.forEach((stage, index) => {
+                        const entry = player.history.find(item => item.day === day && item.stage === stage);
+                        const x = 240 + index * 255;
+                        ctx.fillStyle = "#3e5641";
+                        ctx.font = "bold 24px 'Noto Sans TC', sans-serif";
+                        ctx.fillText(gameData.decisions[stage].title.replace("の", ""), x, rowY, 235);
+                        ctx.fillStyle = "#263238";
+                        ctx.font = "24px 'Noto Sans TC', sans-serif";
+                        ctx.fillText(entry ? entry.choice : "—", x, rowY + 36, 235);
+                    });
+                });
+                ctx.fillStyle = "#263238";
+                ctx.font = "26px 'Noto Sans TC', sans-serif";
+                ctx.fillText(`本局標籤：${player.tags.length ? player.tags.join("、") : "沒有負面標籤"}`, 90, 640, 1400);
                 ctx.fillStyle = "#a24936";
-                ctx.font = "30px 'Noto Sans TC', sans-serif";
-                ctx.fillText("每一個選擇背後，都可能受到資源、健康與社會支持影響。", 90, 700);
+                ctx.font = "26px 'Noto Sans TC', sans-serif";
+                ctx.fillText("每一個選擇背後，都可能受到資源、健康與社會支持影響。", 90, 710);
                 ctx.fillStyle = "#56615d";
                 ctx.font = "24px 'Noto Sans TC', sans-serif";
                 const studentInfo = [classSeat, nickname].filter(Boolean).join("　");
-                ctx.fillText(studentInfo ? `學生：${studentInfo}` : "學生：未填寫", 90, 780);
-                ctx.fillText(new Date().toLocaleDateString("zh-TW"), 90, 825);
+                ctx.fillText(studentInfo ? `學生：${studentInfo}` : "學生：未填寫", 90, 790, 1000);
+                ctx.fillText(new Date().toLocaleDateString("zh-TW"), 90, 835);
                 const link = document.createElement("a");
                 const safeName = (nickname || classSeat || "未命名").replace(/[\\/:*?"<>|]/g, "_");
                 link.download = `街頭求生_體驗紀錄_${safeName}_${new Date().toISOString().slice(0, 10)}.png`;
