@@ -405,6 +405,9 @@
         }
         .journey-title { color: var(--primary); font-size: clamp(2rem,4vw,3.3rem); margin: 0 0 4px; }
         .journey-subtitle { color: var(--secondary); font-weight: 800; font-size: 1.1rem; margin-bottom: 18px; }
+        .journey-result { display: inline-block; padding: 3px 12px; border-radius: 20px; background: var(--primary); color: white; margin-right: 8px; }
+        .journey-reasons { margin-top: 8px; text-align: left; font-size: .85rem; line-height: 1.4; }
+        .journey-reasons strong { color: var(--secondary); }
         .game-end .result-summary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, .9fr); gap: 22px; align-items: center; }
         .journey-dashboard { width: 100%; }
         .journey-visual { position: static; width: 100%; text-align: center; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
@@ -1355,6 +1358,10 @@
             const totalScore = player.connections + player.money;
             const hasNoNegativeTags = !player.tags.includes("好吃懶做") && !player.tags.includes("治安隱憂");
             const isWin = totalScore > 5 && hasNoNegativeTags;
+            const blockingTags = ["好吃懶做", "治安隱憂"].filter(tag => player.tags.includes(tag));
+            const failureReasons = [];
+            if (totalScore <= 5) failureReasons.push(`人脈＋財力為 ${totalScore}，尚未超過 5。`);
+            if (blockingTags.length) failureReasons.push(`遊戲結束時有「${blockingTags.join("」、「")}」標籤。`);
             
             const journeyStages = ["food", "work", "entertainment", "shower", "rest"];
             const journeyDays = [1, 2].map(day => {
@@ -1367,11 +1374,11 @@
             resultSummary.innerHTML = `
                 <div class="journey-dashboard">
                     <h2 class="journey-title">我的兩天生活旅程</h2>
-                    <p class="journey-subtitle">${isWin ? "我達成了生活目標！" : "我看見了資源不足時的困難。"}</p>
+                    <p class="journey-subtitle"><span class="journey-result">${isWin ? "挑戰成功" : "挑戰尚未成功"}</span>${isWin ? "我達成了生活目標！" : "我看見了資源不足時的困難。"}</p>
                     <div class="journey-stats">
                         <div class="journey-stat">人脈<span>${player.connections}</span></div><div class="journey-stat">財力<span>${player.money}</span></div><div class="journey-stat">體力<span>${player.energy}</span></div><div class="journey-stat">心情<span>${player.mood}</span></div>
                     </div>
-                    <div class="journey-bottom"><div class="journey-card"><h3>我的選擇足跡</h3>${journeyDays}</div><div class="journey-card"><h3>本次社會眼光標籤</h3><p>${player.tags.length ? player.tags.join("、") : "✓ 本次沒有負面標籤"}</p></div></div>
+                    <div class="journey-bottom"><div class="journey-card"><h3>我的選擇足跡</h3>${journeyDays}</div><div class="journey-card"><h3>本次社會眼光標籤</h3><p>${player.tags.length ? player.tags.join("、") : "✓ 本次沒有負面標籤"}</p>${isWin ? "" : `<div class="journey-reasons"><strong>尚未成功的原因：</strong>${failureReasons.map(reason => `<div>・${reason}</div>`).join("")}</div>`}</div></div>
                     <p class="intro-note">生活困境不是單一選擇造成，而是資源、健康與支持系統交織的結果。</p>
                 </div><div class="journey-visual"><img src="assets/illustrations/${isWin ? "ending-success" : "ending-reflection"}.png" alt="${isWin ? "達標結局" : "持續努力結局"}插圖"><span>${isWin ? "生活目標達成" : "支持仍在路上"}</span></div>`;
             
